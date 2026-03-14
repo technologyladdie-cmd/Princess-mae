@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Kay Princess Mae</title>
+    <style>
+        :root {
+            --v-light: #cf9fff; /* Lavender light */
+            --v-main: #9d4edd;  /* Main Violet */
+            --v-glow: #7b2cbf;  /* Deep Purple Glow */
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: #0a0014; /* Super dark violet background */
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        #bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1e0035 0%, #0a0014 100%);
+            z-index: -1;
+        }
+
+        #container {
+            width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            position: relative;
+        }
+
+        /* START BUTTON */
+        #start-btn {
+            padding: 15px 45px;
+            font-size: 22px;
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--v-light);
+            border: 2px solid var(--v-main);
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--v-glow);
+            letter-spacing: 5px;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Maliit na Puso Particles */
+        .heart-particle {
+            position: absolute;
+            color: var(--v-main);
+            font-size: 10px;
+            text-shadow: 0 0 8px var(--v-light);
+            pointer-events: none;
+            transition: all 2.8s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 5;
+        }
+
+        /* Floating Photos with Violet Border */
+        .photo {
+            position: absolute;
+            width: 85px; height: 85px;
+            border: 2px solid var(--v-main);
+            border-radius: 12px;
+            object-fit: cover;
+            bottom: -120px;
+            box-shadow: 0 0 15px var(--v-glow);
+            animation: flyUp 6s linear forwards;
+            z-index: 10;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-115vh) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-glow"></div>
+    <div id="container">
+        <button id="start-btn">START</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('start-btn');
+        const container = document.getElementById('container');
+
+       
+        const myPics = [
+            "mae1.png",
+            "mae2.png",
+            "mae3.png",
+            "mae4.png"
+        ];
+
+        // Koordinasyon para sa Main Heart
+        function getHeartPoint(t) {
+            let x = 16 * Math.pow(Math.sin(t), 3);''
+            let y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            return { x: x * 7.5, y: y * 7.5 - 80 }; // Ini-angat ko ang puso konti
+        }
+
+        // Pattern para sa MAE - Inibaba ko ang Y coordinates
+        const maePattern = [
+            // M (Y is now around 120 to 160)
+            {x:-85, y:120}, {x:-85, y:135}, {x:-85, y:150}, {x:-85, y:165}, {x:-70, y:130}, {x:-55, y:145}, {x:-40, y:130}, {x:-25, y:120}, {x:-25, y:135}, {x:-25, y:150}, {x:-25, y:165},
+            // A
+            {x:0, y:120}, {x:-10, y:135}, {x:-20, y:150}, {x:-30, y:165}, {x:10, y:135}, {x:20, y:150}, {x:30, y:165}, {x:-15, y:150}, {x:15, y:150},
+            // E
+            {x:50, y:120}, {x:50, y:135}, {x:50, y:150}, {x:50, y:165}, {x:65, y:120}, {x:80, y:120}, {x:65, y:142}, {x:75, y:142}, {x:65, y:165}, {x:80, y:165}
+        ];
+
+        btn.addEventListener('click', () => {
+            // Shatter effect simulation
+            btn.style.opacity = '0';
+            setTimeout(() => btn.style.display = 'none', 500);
+
+            // 1. Buuin ang MALAKING PUSO
+            for(let i=0; i<70; i++) {
+                const p = document.createElement('div');
+                p.className = 'heart-particle';
+                p.innerHTML = '❤';
+                // Start scattered
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = Math.random() * 100 + 'vh';
+                container.appendChild(p);
+
+                const target = getHeartPoint((i/70) * Math.PI * 2);
+                setTimeout(() => {
+                    p.style.left = '50%'; p.style.top = '50%';
+                    p.style.transform = `translate(${target.x}px, ${target.y}px)`;
+                }, 200);
+            }
+
+            // 2. Buuin ang PANGALAN (Inilayo sa baba)
+            setTimeout(() => {
+                maePattern.forEach((pt, index) => {
+                    const np = document.createElement('div');
+                    np.className = 'heart-particle';
+                    np.innerHTML = '❤';
+                    np.style.color = 'var(--v-light)'; // Mas maliwanag na violet para sa name
+                    np.style.left = Math.random() * 100 + 'vw';
+                    np.style.top = Math.random() * 100 + 'vh';
+                    container.appendChild(np);
+
+                    setTimeout(() => {
+                        np.style.left = '50%'; np.style.top = '50%';
+                        np.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
+                        np.style.fontSize = '12px';
+                    }, 800 + (index * 25));
+                });
+            }, 1800);
+
+            // 3. Floating photos
+            setTimeout(() => {
+                setInterval(spawnPhoto, 1500);
+            }, 4000);
+        });
+
+        function spawnPhoto() {
+            const img = document.createElement('img');
+            img.className = 'photo';
+            img.src = myPics[Math.floor(Math.random() * myPics.length)];
+            img.style.left = Math.random() * 70 + 15 + 'vw';
+            document.body.appendChild(img);
+            setTimeout(() => img.remove(), 6000);
+        }
+    </script>
+</body>
+</html>
